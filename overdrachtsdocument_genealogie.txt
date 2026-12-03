@@ -1,0 +1,80 @@
+================================================================================
+📑 OVERDRACHTSDOCUMENT: PROJECT GENEALOGIE DASHBOARD (NL)
+================================================================================
+
+Status: Conceptfase / Technische overdracht
+Doelgroep: Ontwikkelaar / UX-Designer
+Doel van het project: Het realiseren van een visueel aantrekkelijk, fijnmazig en interactief dashboard (mindmap-structuur) dat fungeert als de ultieme startpagina voor genealogisch onderzoek in Nederland.
+
+--------------------------------------------------------------------------------
+1. De Functionele Bedoeling (De Visie)
+--------------------------------------------------------------------------------
+Het dashboard moet een stamboomzoeker de mogelijkheid bieden om via een heldere mappen- of tabstructuur direct door te dringen tot het allerkleinste lokale niveau van Nederlandse archieven. De hiërarchie en volgorde van de informatiestromen is hierbij cruciaal en moet als volgt worden opgebouwd:
+
+1. Landelijke Topbronnen:
+   De grote, centrale zoekmachines en registers (zoals WieWasWie, Open Archieven, 
+   Delpher, CBG, Stamboomforum en specifieke, hoogwaardige ingangen voor 
+   Nederlands-Indië / Indonesië zoals Roosje Roos en de IGV).
+
+2. De 12 Provincies:
+   Een VOLLEDIG DEKKEND overzicht van álle twaalf Nederlandse provincies.
+   *Belangrijk:* De provincies moeten geografisch correct of logisch gegroepeerd 
+   worden (dus géén foutieve termen zoals 'Zuid-Nederland' gebruiken, maar de 
+   officiële provincies en hun respectievelijke Regionaal Historische Centra 
+   tonen).
+
+3. Historische Streken:
+   Toegang tot de specifieke streekarchieven en werkgroepen die losstaan van de 
+   provinciale portalen (denk aan Twente/Salland, Streekarchief Midden-Holland, 
+   Westfries Archief, Rivierenland, etc.). Deze laag mag onder geen beding leeg 
+   blijven.
+
+4. Alle Lokale- & Stadsarchieven (A-Z):
+   Een uitputtende, alfabetische index van alle zelfstandige gemeentelijke- en 
+   stadsarchieven in Nederland (van Alkmaar tot Zutphen), zodat ook de 
+   kleinere woonplaatsen van voorouders gedekt zijn.
+
+5. Commercieel & Wereldwijd (Als laatste tab):
+   Internationale databases en DNA-platformen (FamilySearch, Geneanet, 
+   MyHeritage, Ancestry) dienen als afsluiter aan het einde van de navigatie 
+   te staan.
+
+--------------------------------------------------------------------------------
+2. Huidige Technische Opmaking & Architectuur
+--------------------------------------------------------------------------------
+Om runtime-crashes te voorkomen en het dashboard standalone (als lokaal .html-bestand) te kunnen draaien, is er gekozen voor een JavaScript-vrije architectuur. 
+
+* HTML5/CSS3 Only: De navigatie en het in- en uitklappen van de mindmap-mappen 
+  wordt aangestuurd via onzichtbare HTML-radiobuttons (<input type="radio">) 
+  gekoppeld aan <label>-elementen.
+* CSS Sibling Selectors: De logica werkt via de CSS-selector 
+  `#tab1:checked ~ .content-container #view-landelijk { display: block; }`.
+* Vormgeving: Het design maakt gebruik van een rustige, professionele UI/UX 
+  met een Deep Slate (#2c3e50) basis, warm Amber-oranje (#e67e22) als actiekleur, 
+  cmd een flexibele grid-indeling (grid-template-columns: repeat(auto-fill, 
+  minmax(280px, 1fr))) waardoor links netjes in kolommen naast elkaar breken.
+
+--------------------------------------------------------------------------------
+3. Waar het nu misgaat & Wat er moet gebeuren (Actieplan)
+--------------------------------------------------------------------------------
+Tijdens de ontwikkeling in een Mac-omgeving (via Teksteditor/TextEdit) zijn er hardnekkige lay-outproblemen opgetreden. De browser weigert bij de huidige opzet bepaalde tabbladen (met name Provincies en Streken) correct te renderen, waardoor kaders inklappen tot een lege streep en data onzichtbaar blijft.
+
+Technische aandachtspunten voor de volgende ontwikkelaar:
+* Syntax & Mac Glitches: TextEdit heeft de neiging om tijdens het opslaan rechte 
+  aanhalingstekens stiekem om te zetten in Smart Quotes (krulletjes). Dit heeft 
+  geleid tot syntaxfouten in de CSS-string (zoals een verdwaald #view-steden'-teken), 
+  wat de parser van de browser direct doet crashen. 
+  *Advies:* Gebruik een fatsoenlijke code-editor (zoals VS Code of Cursor) en 
+  stop met het bewerken van de broncode in TextEdit.
+* DOM-Structuur controleren: Zorg dat de CSS sibling-schakelaars (~) exact op 
+  hetzelfde hiërarchische niveau liggen als de content-containers. Als de HTML-nesting 
+  verschuift, breekt de pure CSS-navigatie onmiddellijk.
+* Data-aanvulling: De provinciale en streek-ingangen moeten handmatig verder 
+  worden uitgewerkt met de exacte, fijnmazige URL's. Zorg dat de database 100% 
+  compleet is en controleer online de geldigheid van de links.
+
+Instructie voor de opvolger: Neem de visie uit hoofdstuk 1 en de styling-richtlijnen 
+uit hoofdstuk 2 over, maar bouw de parser-logica robuuster op (eventueel met een 
+geijkte, schone JavaScript-switch) in een professionele ontwikkelomgeving om de 
+Mac-specifieke renderfouten definitief te elimineren.
+================================================================================
